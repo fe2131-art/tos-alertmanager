@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Alertmanager TOS 7 Docker application.
+# File name MUST be: alertmanager.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager 是 TerraMaster NAS 上的 Prometheus 告警处理服务：它接收告警，对其分组、去重和静默，并路由通知，在单个容器中提供 Web 界面和 API。基于官方 Alertmanager 容器镜像打包（Apache-2.0）；静默和通知日志保存在 TOS 数据文件夹中，而告警本身保存在内存中，重启后会丢失。自带配置仅将通知发送到 localhost 上的占位 webhook，因此请编辑容器内的配置文件以添加真实的接收方；配置更改不会保存在 TOS 数据文件夹中。它以单实例运行，集群功能已禁用。没有登录且连接为明文 HTTP，任何能访问该端口的人都可以查看和发送告警，并创建或删除静默。请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 44 MB。"
+
+[zh-hk]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager 是 TerraMaster NAS 上的 Prometheus 告警處理服務：它接收告警，對其分組、去重和靜默，並路由通知，在單個容器中提供 Web 介面和 API。基於官方 Alertmanager 容器映像打包（Apache-2.0）；靜默和通知日誌保存在 TOS 資料資料夾中，而告警本身保存在記憶體中，重新啟動後會遺失。自帶配置僅將通知傳送到 localhost 上的佔位 webhook，因此請編輯容器內的設定檔以新增真實的接收方；設定更改不會保存在 TOS 資料資料夾中。它以單一實例運行，叢集功能已停用。沒有登入且連線為明文 HTTP，任何能存取該連接埠的人都可以查看和傳送告警，並建立或刪除靜默。請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 44 MB。"
+
+[en-us]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager is the Prometheus alert handling service for your TerraMaster NAS: it receives alerts, groups, deduplicates and silences them, and routes notifications, with a web interface and API in a single container. Packaged from the official Alertmanager container image (Apache-2.0); silences and the notification log are stored in the TOS data folder, while alerts themselves are held in memory and are lost on restart. The included configuration only sends notifications to a placeholder webhook on localhost, so edit the configuration file inside the container to add real receivers; configuration changes are not stored in the TOS data folder. It runs as a single instance with clustering disabled. There is no login and the connection is plain HTTP, so anyone who can reach the port can view and send alerts and create or delete silences. Trusted LAN only, never expose it to the internet. The first download is about 44 MB."
+
+[ko-kr]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager는 TerraMaster NAS용 Prometheus 알림 처리 서비스로, 알림을 수신해 그룹화·중복 제거·침묵 처리하고 알림을 라우팅하며, 단일 컨테이너에서 웹 인터페이스와 API를 제공합니다. 공식 Alertmanager 컨테이너 이미지(Apache-2.0)로 패키징되었으며, 침묵 설정과 알림 로그는 TOS 데이터 폴더에 저장되지만 알림 자체는 메모리에 보관되어 재시작하면 사라집니다. 포함된 설정은 localhost의 자리 표시자 webhook으로만 알림을 보내므로, 실제 수신자를 추가하려면 컨테이너 내부의 설정 파일을 편집하십시오. 설정 변경 사항은 TOS 데이터 폴더에 저장되지 않습니다. 클러스터링이 비활성화된 단일 인스턴스로 실행됩니다. 로그인이 없고 연결은 평문 HTTP이므로 포트에 접근할 수 있는 누구나 알림을 보고 보내고 침묵 설정을 만들거나 삭제할 수 있습니다. 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드는 약 44 MB입니다."
+
+[ja-jp]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager は TerraMaster NAS 上で動作する Prometheus のアラート処理サービスで、アラートを受信してグループ化・重複排除・サイレンス処理を行い、通知をルーティングします。単一コンテナで Web インターフェースと API を提供します。公式 Alertmanager コンテナイメージ（Apache-2.0）でパッケージングされ、サイレンスと通知ログは TOS データフォルダに保存されますが、アラート自体はメモリ上に保持され、再起動すると失われます。同梱の設定は localhost 上のプレースホルダ webhook にのみ通知を送るため、実際の通知先を追加するにはコンテナ内の設定ファイルを編集してください。設定変更は TOS データフォルダには保存されません。クラスタリングを無効化した単一インスタンスとして動作します。ログインはなく接続は平文 HTTP のため、ポートに到達できる人は誰でもアラートの閲覧・送信やサイレンスの作成・削除ができます。信頼できる LAN 内でのみ使用し、インターネットに公開しないでください。初回ダウンロードは約 44 MB です。"
+
+[de-de]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager ist der Prometheus-Dienst zur Alarmverarbeitung für Ihr TerraMaster NAS: Er empfängt Alarme, gruppiert, dedupliziert und stummschaltet sie und leitet Benachrichtigungen weiter, mit Weboberfläche und API in einem einzigen Container. Gepackt aus dem offiziellen Alertmanager-Container-Image (Apache-2.0); Stummschaltungen und das Benachrichtigungsprotokoll werden im TOS-Datenordner gespeichert, während die Alarme selbst im Arbeitsspeicher gehalten werden und beim Neustart verloren gehen. Die mitgelieferte Konfiguration sendet Benachrichtigungen nur an einen Platzhalter-Webhook auf localhost; bearbeiten Sie daher die Konfigurationsdatei im Container, um echte Empfänger hinzuzufügen; Konfigurationsänderungen werden nicht im TOS-Datenordner gespeichert. Er läuft als einzelne Instanz mit deaktiviertem Clustering. Es gibt keine Anmeldung und die Verbindung ist unverschlüsseltes HTTP, sodass jeder, der den Port erreichen kann, Alarme ansehen und senden sowie Stummschaltungen erstellen oder löschen kann. Nur im vertrauenswürdigen LAN verwenden, niemals dem Internet aussetzen. Der erste Download beträgt etwa 44 MB."
+
+[fr-fr]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager est le service de gestion d'alertes Prometheus pour votre NAS TerraMaster : il reçoit les alertes, les regroupe, les déduplique et les met en silence, et achemine les notifications, avec une interface web et une API dans un seul conteneur. Packagé à partir de l'image de conteneur officielle Alertmanager (Apache-2.0) ; les silences et le journal de notifications sont stockés dans le dossier de données TOS, tandis que les alertes elles-mêmes sont conservées en mémoire et perdues au redémarrage. La configuration incluse n'envoie les notifications qu'à un webhook fictif sur localhost ; modifiez donc le fichier de configuration dans le conteneur pour ajouter de vrais destinataires ; les modifications de configuration ne sont pas stockées dans le dossier de données TOS. Il fonctionne en instance unique avec le clustering désactivé. Il n'y a aucune connexion et la liaison est en HTTP en clair, donc quiconque peut atteindre le port peut consulter et envoyer des alertes et créer ou supprimer des silences. Réseau local de confiance uniquement, ne l'exposez jamais à Internet. Le premier téléchargement est d'environ 44 Mo."
+
+[it-it]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager è il servizio di gestione degli avvisi Prometheus per il tuo NAS TerraMaster: riceve gli avvisi, li raggruppa, li deduplica e li silenzia e instrada le notifiche, con interfaccia web e API in un singolo container. Pacchettizzato dall'immagine container ufficiale di Alertmanager (Apache-2.0); i silenzi e il registro delle notifiche sono salvati nella cartella dati TOS, mentre gli avvisi stessi sono tenuti in memoria e si perdono al riavvio. La configurazione inclusa invia le notifiche solo a un webhook segnaposto su localhost, quindi modifica il file di configurazione nel container per aggiungere destinatari reali; le modifiche alla configurazione non sono salvate nella cartella dati TOS. Funziona come istanza singola con il clustering disabilitato. Non c'è accesso e la connessione è HTTP in chiaro, quindi chiunque possa raggiungere la porta può visualizzare e inviare avvisi e creare o eliminare silenzi. Solo LAN fidata, non esporlo mai a Internet. Il primo download è di circa 44 MB."
+
+[es-es]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager es el servicio de gestión de alertas de Prometheus para tu NAS TerraMaster: recibe alertas, las agrupa, deduplica y silencia, y enruta las notificaciones, con interfaz web y API en un solo contenedor. Empaquetado desde la imagen de contenedor oficial de Alertmanager (Apache-2.0); los silencios y el registro de notificaciones se guardan en la carpeta de datos de TOS, mientras que las alertas se mantienen en memoria y se pierden al reiniciar. La configuración incluida solo envía notificaciones a un webhook de marcador de posición en localhost, así que edita el archivo de configuración dentro del contenedor para añadir receptores reales; los cambios de configuración no se guardan en la carpeta de datos de TOS. Se ejecuta como una única instancia con la agrupación en clúster desactivada. No hay inicio de sesión y la conexión es HTTP sin cifrar, por lo que cualquiera que pueda llegar al puerto puede ver y enviar alertas y crear o borrar silencios. Solo en una LAN de confianza, nunca lo expongas a Internet. La primera descarga es de unos 44 MB."
+
+[hu-hu]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Az Alertmanager a Prometheus riasztáskezelő szolgáltatása a TerraMaster NAS-on: fogadja a riasztásokat, csoportosítja, deduplikálja és elnémítja őket, és továbbítja az értesítéseket, webes felülettel és API-val egyetlen konténerben. A hivatalos Alertmanager konténerképből csomagolva (Apache-2.0); az elnémítások és az értesítési napló a TOS adatmappában tárolódnak, míg maguk a riasztások a memóriában vannak, és újraindításkor elvesznek. A mellékelt konfiguráció csak egy localhoston lévő helyőrző webhookra küld értesítéseket, ezért a valódi címzettek hozzáadásához szerkessze a konténeren belüli konfigurációs fájlt; a konfiguráció módosításai nem tárolódnak a TOS adatmappában. Egyetlen példányként fut, fürtözés nélkül. Nincs bejelentkezés, és a kapcsolat titkosítatlan HTTP, így bárki, aki eléri a portot, megtekintheti és elküldheti a riasztásokat, valamint elnémításokat hozhat létre vagy törölhet. Csak megbízható LAN-on használja, soha ne tegye ki az internetnek. Az első letöltés körülbelül 44 MB."
+
+[pl-pl]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager to usługa obsługi alertów Prometheus dla Twojego NAS TerraMaster: odbiera alerty, grupuje je, deduplikuje i wycisza oraz kieruje powiadomienia, z interfejsem webowym i API w jednym kontenerze. Spakowany z oficjalnego obrazu kontenera Alertmanager (Apache-2.0); wyciszenia i dziennik powiadomień są zapisywane w folderze danych TOS, natomiast same alerty są trzymane w pamięci i giną po restarcie. Dołączona konfiguracja wysyła powiadomienia tylko do zastępczego webhooka na localhost, więc edytuj plik konfiguracyjny w kontenerze, aby dodać prawdziwych odbiorców; zmiany konfiguracji nie są zapisywane w folderze danych TOS. Działa jako pojedyncza instancja z wyłączonym klastrowaniem. Nie ma logowania, a połączenie to zwykłe HTTP, więc każdy, kto może dotrzeć do portu, może przeglądać i wysyłać alerty oraz tworzyć lub usuwać wyciszenia. Tylko zaufana sieć LAN, nigdy nie wystawiaj go do Internetu. Pierwsze pobranie to około 44 MB."
+
+[tr-tr]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager, TerraMaster NAS'ınız için Prometheus uyarı işleme hizmetidir: uyarıları alır, gruplar, yinelenenleri ayıklar ve sessize alır, bildirimleri yönlendirir; tek bir kapsayıcıda web arayüzü ve API sunar. Resmi Alertmanager kapsayıcı görüntüsünden paketlenmiştir (Apache-2.0); sessize almalar ve bildirim günlüğü TOS veri klasöründe saklanır, uyarıların kendisi ise bellekte tutulur ve yeniden başlatmada kaybolur. Dahil edilen yapılandırma bildirimleri yalnızca localhost üzerindeki bir yer tutucu webhook'a gönderir, bu nedenle gerçek alıcılar eklemek için kapsayıcı içindeki yapılandırma dosyasını düzenleyin; yapılandırma değişiklikleri TOS veri klasöründe saklanmaz. Kümeleme devre dışı bırakılmış tek bir örnek olarak çalışır. Giriş yoktur ve bağlantı düz HTTP'dir, bu nedenle bağlantı noktasına ulaşabilen herkes uyarıları görüntüleyip gönderebilir ve sessize almalar oluşturup silebilir. Yalnızca güvenilir LAN'da kullanın, asla internete açmayın. İlk indirme yaklaşık 44 MB'dir."
+
+[ru-ru]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager — это служба обработки оповещений Prometheus для вашего NAS TerraMaster: она принимает оповещения, группирует их, удаляет дубликаты и заглушает, а также маршрутизирует уведомления, с веб-интерфейсом и API в одном контейнере. Упаковано из официального образа контейнера Alertmanager (Apache-2.0); заглушения и журнал уведомлений хранятся в папке данных TOS, а сами оповещения держатся в памяти и теряются при перезапуске. Включённая конфигурация отправляет уведомления только на фиктивный webhook на localhost, поэтому отредактируйте файл конфигурации внутри контейнера, чтобы добавить реальных получателей; изменения конфигурации не хранятся в папке данных TOS. Работает как один экземпляр с отключённой кластеризацией. Входа нет, а соединение — обычный HTTP, поэтому любой, кто может достичь порта, может просматривать и отправлять оповещения, а также создавать или удалять заглушения. Только доверенная локальная сеть, никогда не открывайте доступ из Интернета. Первая загрузка составляет около 44 МБ."
+
+[pt-pt]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "O Alertmanager é o serviço de gestão de alertas do Prometheus para o seu NAS TerraMaster: recebe alertas, agrupa-os, deduplica-os e silencia-os e encaminha notificações, com interface web e API num único contentor. Empacotado a partir da imagem de contentor oficial do Alertmanager (Apache-2.0); os silêncios e o registo de notificações são guardados na pasta de dados TOS, enquanto os alertas são mantidos em memória e perdem-se ao reiniciar. A configuração incluída só envia notificações para um webhook fictício em localhost, por isso edite o ficheiro de configuração dentro do contentor para adicionar destinatários reais; as alterações de configuração não são guardadas na pasta de dados TOS. Funciona como uma única instância com o clustering desativado. Não há início de sessão e a ligação é HTTP simples, pelo que qualquer pessoa que consiga alcançar a porta pode ver e enviar alertas e criar ou apagar silêncios. Apenas LAN fidedigna, nunca o exponha à Internet. O primeiro download é de cerca de 44 MB."
+
+[cs-cz]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager je služba pro zpracování výstrah Prometheus pro váš NAS TerraMaster: přijímá výstrahy, seskupuje je, odstraňuje duplicity a ztišuje je a směruje oznámení, s webovým rozhraním a API v jednom kontejneru. Zabalen z oficiálního kontejnerového obrazu Alertmanager (Apache-2.0); ztišení a protokol oznámení se ukládají do datové složky TOS, zatímco samotné výstrahy se drží v paměti a při restartu se ztrácejí. Přiložená konfigurace posílá oznámení pouze na zástupný webhook na localhostu, takže pro přidání skutečných příjemců upravte konfigurační soubor v kontejneru; změny konfigurace se do datové složky TOS neukládají. Běží jako jedna instance s vypnutým clusteringem. Není zde přihlášení a připojení je prosté HTTP, takže kdokoli, kdo se dostane na port, může výstrahy prohlížet a odesílat a vytvářet nebo mazat ztišení. Pouze důvěryhodná LAN, nikdy nevystavujte internetu. První stažení má asi 44 MB."
+
+[da-dk]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager er Prometheus-tjenesten til håndtering af alarmer til din TerraMaster NAS: den modtager alarmer, grupperer, deduplikerer og dæmper dem og dirigerer notifikationer, med webgrænseflade og API i en enkelt container. Pakket fra det officielle Alertmanager-containerimage (Apache-2.0); dæmpninger og notifikationsloggen gemmes i TOS-datamappen, mens selve alarmerne holdes i hukommelsen og går tabt ved genstart. Den medfølgende konfiguration sender kun notifikationer til en pladsholder-webhook på localhost, så rediger konfigurationsfilen i containeren for at tilføje rigtige modtagere; konfigurationsændringer gemmes ikke i TOS-datamappen. Den kører som en enkelt instans med clustering deaktiveret. Der er ingen login, og forbindelsen er almindelig HTTP, så enhver, der kan nå porten, kan se og sende alarmer og oprette eller slette dæmpninger. Kun betroet LAN, udsæt den aldrig for internettet. Den første download er omkring 44 MB."
+
+[nl-nl]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager is de Prometheus-dienst voor alarmverwerking voor uw TerraMaster NAS: hij ontvangt alarmen, groepeert, ontdubbelt en dempt ze en routeert meldingen, met webinterface en API in één container. Verpakt uit de officiële Alertmanager-containerimage (Apache-2.0); dempingen en het meldingenlogboek worden opgeslagen in de TOS-gegevensmap, terwijl de alarmen zelf in het geheugen worden gehouden en bij herstart verloren gaan. De meegeleverde configuratie stuurt meldingen alleen naar een plaatsvervangende webhook op localhost, dus bewerk het configuratiebestand in de container om echte ontvangers toe te voegen; configuratiewijzigingen worden niet opgeslagen in de TOS-gegevensmap. Hij draait als één instantie met clustering uitgeschakeld. Er is geen login en de verbinding is gewoon HTTP, dus iedereen die de poort kan bereiken, kan alarmen bekijken en verzenden en dempingen maken of verwijderen. Alleen vertrouwd LAN, stel het nooit bloot aan internet. De eerste download is ongeveer 44 MB."
+
+[nb-no]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager er Prometheus-tjenesten for alarmhåndtering for TerraMaster NAS-en din: den mottar alarmer, grupperer, dedupliserer og demper dem og ruter varsler, med webgrensesnitt og API i én container. Pakket fra det offisielle Alertmanager-containerbildet (Apache-2.0); dempinger og varslingsloggen lagres i TOS-datamappen, mens selve alarmene holdes i minnet og går tapt ved omstart. Den inkluderte konfigurasjonen sender bare varsler til en plassholder-webhook på localhost, så rediger konfigurasjonsfilen i containeren for å legge til virkelige mottakere; konfigurasjonsendringer lagres ikke i TOS-datamappen. Den kjører som én instans med clustering deaktivert. Det er ingen pålogging og tilkoblingen er vanlig HTTP, så alle som kan nå porten kan se og sende alarmer og opprette eller slette dempinger. Bare betrodd LAN, aldri eksponer den for internett. Den første nedlastingen er omtrent 44 MB."
+
+[sv-se]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager är Prometheus-tjänsten för larmhantering för din TerraMaster NAS: den tar emot larm, grupperar, deduplicerar och tystar dem och dirigerar aviseringar, med webbgränssnitt och API i en enda container. Paketerad från den officiella Alertmanager-containeravbilden (Apache-2.0); tystningar och aviseringsloggen lagras i TOS-datamappen, medan själva larmen hålls i minnet och går förlorade vid omstart. Den medföljande konfigurationen skickar bara aviseringar till en platshållar-webhook på localhost, så redigera konfigurationsfilen i containern för att lägga till verkliga mottagare; konfigurationsändringar lagras inte i TOS-datamappen. Den körs som en enda instans med klustring inaktiverad. Det finns ingen inloggning och anslutningen är vanlig HTTP, så alla som kan nå porten kan visa och skicka larm och skapa eller ta bort tystningar. Endast betrott LAN, exponera den aldrig mot internet. Den första nedladdningen är cirka 44 MB."
+
+[el-gr]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Το Alertmanager είναι η υπηρεσία διαχείρισης ειδοποιήσεων του Prometheus για το TerraMaster NAS σας: λαμβάνει ειδοποιήσεις, τις ομαδοποιεί, αφαιρεί διπλότυπα και τις σιγάζει και δρομολογεί ειδοποιήσεις, με διεπαφή ιστού και API σε ένα μόνο κοντέινερ. Πακεταρισμένο από την επίσημη εικόνα κοντέινερ Alertmanager (Apache-2.0)· οι σιγάσεις και το αρχείο ειδοποιήσεων αποθηκεύονται στον φάκελο δεδομένων TOS, ενώ οι ίδιες οι ειδοποιήσεις κρατούνται στη μνήμη και χάνονται κατά την επανεκκίνηση. Η περιλαμβανόμενη διαμόρφωση στέλνει ειδοποιήσεις μόνο σε ένα εικονικό webhook στο localhost, οπότε επεξεργαστείτε το αρχείο διαμόρφωσης μέσα στο κοντέινερ για να προσθέσετε πραγματικούς παραλήπτες· οι αλλαγές διαμόρφωσης δεν αποθηκεύονται στον φάκελο δεδομένων TOS. Εκτελείται ως μία μόνο παρουσία με απενεργοποιημένη ομαδοποίηση. Δεν υπάρχει σύνδεση και η σύνδεση είναι απλό HTTP, οπότε όποιος μπορεί να φτάσει στη θύρα μπορεί να δει και να στείλει ειδοποιήσεις και να δημιουργήσει ή να διαγράψει σιγάσεις. Μόνο αξιόπιστο LAN, μην το εκθέτετε ποτέ στο διαδίκτυο. Η πρώτη λήψη είναι περίπου 44 MB."
+
+[ro-ro]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager este serviciul Prometheus de gestionare a alertelor pentru NAS-ul dvs. TerraMaster: primește alerte, le grupează, le deduplică și le reduce la tăcere și direcționează notificările, cu interfață web și API într-un singur container. Împachetat din imaginea oficială de container Alertmanager (Apache-2.0); reducerile la tăcere și jurnalul de notificări sunt stocate în folderul de date TOS, în timp ce alertele sunt păstrate în memorie și se pierd la repornire. Configurația inclusă trimite notificări doar către un webhook fictiv pe localhost, așa că editați fișierul de configurare din container pentru a adăuga destinatari reali; modificările de configurare nu sunt stocate în folderul de date TOS. Rulează ca o singură instanță, cu clustering-ul dezactivat. Nu există autentificare, iar conexiunea este HTTP simplu, astfel încât oricine poate ajunge la port poate vedea și trimite alerte și poate crea sau șterge reduceri la tăcere. Numai LAN de încredere, nu îl expuneți niciodată la internet. Prima descărcare este de aproximativ 44 MB."
+
+[th-th]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager คือบริการจัดการการแจ้งเตือนของ Prometheus สำหรับ TerraMaster NAS ของคุณ: รับการแจ้งเตือน จัดกลุ่ม ลบรายการซ้ำ และปิดเสียงการแจ้งเตือน และกำหนดเส้นทางข้อความแจ้งเตือน พร้อมอินเทอร์เฟซเว็บและ API ในคอนเทนเนอร์เดียว แพ็กเกจจากอิมเมจคอนเทนเนอร์ Alertmanager อย่างเป็นทางการ (Apache-2.0) การปิดเสียงและบันทึกข้อความแจ้งเตือนจะถูกเก็บไว้ในโฟลเดอร์ข้อมูล TOS ส่วนการแจ้งเตือนเองจะอยู่ในหน่วยความจำและหายไปเมื่อรีสตาร์ท การกำหนดค่าที่รวมมาส่งข้อความแจ้งเตือนไปยัง webhook ตัวแทนบน localhost เท่านั้น ดังนั้นโปรดแก้ไขไฟล์การกำหนดค่าภายในคอนเทนเนอร์เพื่อเพิ่มผู้รับจริง การเปลี่ยนแปลงการกำหนดค่าจะไม่ถูกเก็บไว้ในโฟลเดอร์ข้อมูล TOS ทำงานเป็นอินสแตนซ์เดียวโดยปิดการทำคลัสเตอร์ ไม่มีการเข้าสู่ระบบและการเชื่อมต่อเป็น HTTP ธรรมดา ดังนั้นใครก็ตามที่เข้าถึงพอร์ตได้สามารถดูและส่งการแจ้งเตือน และสร้างหรือลบการปิดเสียงได้ ใช้เฉพาะ LAN ที่เชื่อถือได้เท่านั้น อย่าเปิดเผยสู่อินเทอร์เน็ต การดาวน์โหลดครั้งแรกประมาณ 44 MB"
+
+[vi-vn]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager là dịch vụ xử lý cảnh báo của Prometheus cho NAS TerraMaster của bạn: nó nhận cảnh báo, nhóm, khử trùng lặp và tắt tiếng chúng, đồng thời định tuyến thông báo, với giao diện web và API trong một vùng chứa duy nhất. Đóng gói từ hình ảnh vùng chứa Alertmanager chính thức (Apache-2.0); các lần tắt tiếng và nhật ký thông báo được lưu trong thư mục dữ liệu TOS, trong khi bản thân cảnh báo được giữ trong bộ nhớ và mất khi khởi động lại. Cấu hình đi kèm chỉ gửi thông báo đến một webhook giữ chỗ trên localhost, vì vậy hãy sửa tệp cấu hình bên trong vùng chứa để thêm người nhận thực; thay đổi cấu hình không được lưu trong thư mục dữ liệu TOS. Nó chạy dưới dạng một phiên bản duy nhất với tính năng phân cụm bị tắt. Không có đăng nhập và kết nối là HTTP thuần, vì vậy bất kỳ ai có thể truy cập cổng đều có thể xem và gửi cảnh báo và tạo hoặc xóa lần tắt tiếng. Chỉ LAN đáng tin cậy, không bao giờ phơi bày ra internet. Lần tải xuống đầu tiên khoảng 44 MB."
+
+[id-id]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager adalah layanan penanganan peringatan Prometheus untuk NAS TerraMaster Anda: ia menerima peringatan, mengelompokkan, mendeduplikasi, dan membisukannya, serta merutekan notifikasi, dengan antarmuka web dan API dalam satu kontainer. Dikemas dari image kontainer Alertmanager resmi (Apache-2.0); pembisuan dan log notifikasi disimpan di folder data TOS, sedangkan peringatan itu sendiri disimpan di memori dan hilang saat dimulai ulang. Konfigurasi yang disertakan hanya mengirim notifikasi ke webhook placeholder di localhost, jadi edit file konfigurasi di dalam kontainer untuk menambahkan penerima sebenarnya; perubahan konfigurasi tidak disimpan di folder data TOS. Ia berjalan sebagai satu instans dengan clustering dinonaktifkan. Tidak ada login dan koneksinya adalah HTTP biasa, sehingga siapa pun yang dapat mencapai port dapat melihat dan mengirim peringatan serta membuat atau menghapus pembisuan. Hanya LAN tepercaya, jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 44 MB."
+
+[ar-sa]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager هي خدمة معالجة التنبيهات من Prometheus لجهاز TerraMaster NAS الخاص بك: تستقبل التنبيهات وتجمّعها وتزيل تكرارها وتكتمها وتوجّه الإشعارات، مع واجهة ويب وواجهة برمجة تطبيقات في حاوية واحدة. مُجمّعة من صورة حاوية Alertmanager الرسمية (Apache-2.0)؛ تُحفظ عمليات الكتم وسجل الإشعارات في مجلد بيانات TOS، بينما تُحفظ التنبيهات نفسها في الذاكرة وتُفقد عند إعادة التشغيل. الإعداد المرفق يرسل الإشعارات فقط إلى خطاف ويب بديل على localhost، لذا عدّل ملف الإعداد داخل الحاوية لإضافة مستلمين حقيقيين؛ لا تُحفظ تغييرات الإعداد في مجلد بيانات TOS. يعمل كمثيل واحد مع تعطيل التجميع. لا يوجد تسجيل دخول والاتصال HTTP عادي، لذا يمكن لأي شخص يصل إلى المنفذ عرض التنبيهات وإرسالها وإنشاء عمليات الكتم أو حذفها. شبكة محلية موثوقة فقط، لا تعرّضه للإنترنت أبدًا. التنزيل الأول حوالي 44 ميغابايت."
+
+[he-il]
+name = "Alertmanager"
+auth = "__PUBLISHER__"
+descript = "Alertmanager הוא שירות טיפול ההתראות של Prometheus עבור TerraMaster NAS שלך: הוא מקבל התראות, מקבץ אותן, מסיר כפילויות ומשתיק אותן ומנתב הודעות, עם ממשק אינטרנט ו-API במיכל אחד. ארוז מתמונת המיכל הרשמית של Alertmanager (Apache-2.0); ההשתקות ויומן ההודעות נשמרים בתיקיית הנתונים של TOS, בעוד ההתראות עצמן נשמרות בזיכרון ואובדות בהפעלה מחדש. התצורה המצורפת שולחת הודעות רק ל-webhook מציין מקום ב-localhost, לכן ערוך את קובץ התצורה בתוך המיכל כדי להוסיף נמענים אמיתיים; שינויי תצורה אינם נשמרים בתיקיית הנתונים של TOS. הוא פועל כמופע יחיד עם אשכול מושבת. אין כניסה והחיבור הוא HTTP רגיל, כך שכל מי שיכול להגיע ליציאה יכול לצפות בהתראות ולשלוח אותן וליצור או למחוק השתקות. רשת מקומית מהימנה בלבד, לעולם אל תחשוף אותו לאינטרנט. ההורדה הראשונה היא כ-44 MB."

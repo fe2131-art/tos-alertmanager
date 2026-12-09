@@ -1,0 +1,107 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official Prometheus Alertmanager image
+    # (prom/alertmanager on Docker Hub), version-pinned
+    # to the v0.35.1 release tag, not latest.
+    image: prom/alertmanager:v0.35.1
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # /alertmanager is the image's storage directory
+      # (declared as a VOLUME in the image config, and
+      # the image Cmd's --storage.path). Silences and
+      # the notification log are snapshotted here, so
+      # mounting the TOS data folder keeps them across
+      # restarts and upgrades. An empty data folder is
+      # safe: Alertmanager creates its state files on
+      # first start (verified live). The configuration
+      # file (/etc/alertmanager/alertmanager.yml, baked
+      # into the image) is NOT under this mount, so it
+      # is left untouched and configuration changes
+      # made inside the container are not stored in
+      # the TOS data folder — disclosed in the .lang,
+      # all 26 languages.
+      - /Volume1/DockerAppData/__APP_ID__/data:/alertmanager
+    # Web interface port only (9093 inside the
+    # container): the web UI, the /api/v2 HTTP API and
+    # the /-/healthy / /-/ready endpoints are all
+    # served from this one port. The cluster (HA
+    # gossip) port 9094 is deliberately not published
+    # and clustering is disabled below, so this runs
+    # as a single instance — disclosed in the .lang.
+    ports:
+      - "18155:9093"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # user: "0:0" is DELIBERATE, same shape as
+    # Prometheus (#26). The image runs as user "nobody"
+    # by design (USER nobody in its config) and its
+    # entrypoint is /bin/alertmanager itself — there
+    # is no setup step that chowns /alertmanager. A
+    # TOS data folder created root-owned would
+    # therefore make the storage unwritable and the
+    # container would fail on first boot. Running as
+    # root is the standard upstream way to run
+    # Alertmanager in Docker with a bind-mounted data
+    # folder and only affects file ownership inside
+    # the mounted data folder.
+    user: "0:0"
+    # The first two flags repeat the image Cmd exactly
+    # (--config.file and --storage.path, verified from
+    # the registry config blobs for both arches). The
+    # two added flags are upstream-documented package
+    # choices, disclosed in the .lang:
+    # --data.maintenance-interval=1m snapshots silences
+    # and the notification log to the data folder every
+    # minute instead of upstream's 15-minute default,
+    # so a restart shortly after creating a silence
+    # does not lose it (verified live: with the default
+    # interval a silence created seconds before a
+    # restart was lost; with 1m it persisted).
+    # --cluster.listen-address= (empty) disables HA
+    # gossip for this single-instance package, so no
+    # cluster port is needed and notifications are not
+    # delayed waiting for peers.
+    # The included configuration only sends
+    # notifications to a placeholder webhook on
+    # localhost (http://127.0.0.1:5001/ in the baked-in
+    # alertmanager.yml, read live); edit the
+    # configuration file inside the container to add
+    # real receivers. Alerts themselves are held in
+    # memory and are lost on restart (the sender
+    # re-sends them). No credential is packaged and
+    # no login is configured: Alertmanager ships with
+    # no authentication unless a web config file is
+    # given, so anyone who can reach the port can
+    # view and send alerts and create or delete
+    # silences over plain HTTP — trusted LAN only,
+    # never expose it to the internet (see the .lang,
+    # disclosed in all 26 languages).
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yml"
+      - "--storage.path=/alertmanager"
+      - "--data.maintenance-interval=1m"
+      - "--cluster.listen-address="
+    healthcheck:
+      # The image ships NO healthcheck of its own, so
+      # the compose adds one: /-/healthy answers 200
+      # once the web server is up (there is no login).
+      # The image is the busybox variant, so wget is
+      # available (verified live). Proxy variables are
+      # unset first so the probe always goes directly
+      # to loopback even if the host environment
+      # defines a proxy (verified live: exit 0 against
+      # the running server, exit 1 against a wrong
+      # port).
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://localhost:9093/-/healthy || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 18155
+    protocol: http
