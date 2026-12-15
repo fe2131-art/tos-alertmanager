@@ -8,21 +8,21 @@ services:
     image: prom/alertmanager:v0.35.1
     container_name: __APP_ID__
     restart: unless-stopped
+    # /alertmanager is the image's storage directory
+    # (declared as a VOLUME in the image config, and
+    # the image Cmd's --storage.path). Silences and
+    # the notification log are snapshotted here, so
+    # mounting the TOS data folder keeps them across
+    # restarts and upgrades. An empty data folder is
+    # safe: Alertmanager creates its state files on
+    # first start (verified live). The configuration
+    # file (/etc/alertmanager/alertmanager.yml, baked
+    # into the image) is NOT under this mount, so it
+    # is left untouched and configuration changes
+    # made inside the container are not stored in
+    # the TOS data folder — disclosed in the .lang,
+    # all 26 languages.
     volumes:
-      # /alertmanager is the image's storage directory
-      # (declared as a VOLUME in the image config, and
-      # the image Cmd's --storage.path). Silences and
-      # the notification log are snapshotted here, so
-      # mounting the TOS data folder keeps them across
-      # restarts and upgrades. An empty data folder is
-      # safe: Alertmanager creates its state files on
-      # first start (verified live). The configuration
-      # file (/etc/alertmanager/alertmanager.yml, baked
-      # into the image) is NOT under this mount, so it
-      # is left untouched and configuration changes
-      # made inside the container are not stored in
-      # the TOS data folder — disclosed in the .lang,
-      # all 26 languages.
       - /Volume1/DockerAppData/__APP_ID__/data:/alertmanager
     # Web interface port only (9093 inside the
     # container): the web UI, the /api/v2 HTTP API and
@@ -35,19 +35,14 @@ services:
       - "18155:9093"
     environment:
       - TZ=${TZ:-Asia/Shanghai}
-    # user: "0:0" is DELIBERATE, same shape as
-    # Prometheus (#26). The image runs as user "nobody"
-    # by design (USER nobody in its config) and its
-    # entrypoint is /bin/alertmanager itself — there
-    # is no setup step that chowns /alertmanager. A
-    # TOS data folder created root-owned would
-    # therefore make the storage unwritable and the
-    # container would fail on first boot. Running as
-    # root is the standard upstream way to run
-    # Alertmanager in Docker with a bind-mounted data
-    # folder and only affects file ownership inside
-    # the mounted data folder.
-    user: "0:0"
+    # V1 fix 2026-12-14: the image runs as user
+    # "nobody" by design (USER nobody in its config)
+    # and its entrypoint is /bin/alertmanager itself
+    # -- there is no setup step that chowns
+    # /alertmanager. The TOS installer chowns the
+    # data folder to this user, so the storage stays
+    # writable without root.
+    user: "nobody"
     # The first two flags repeat the image Cmd exactly
     # (--config.file and --storage.path, verified from
     # the registry config blobs for both arches). The
